@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Poesias</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>David Silva | Poesía</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --crema: #f7f4ef;
+    --gris: #2b2b2b;
+    --acento: #5a2a2a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--crema);
+    color: var(--gris);
+    line-height: 1.7;
+    padding: 20px 16px;
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 6vw, 3rem);
+    font-weight: 600;
+}
+
+header p {
+    margin-top: 8px;
+    font-size: 0.85rem;
+    color: #777;
+}
+
+/* FEATURED */
+.featured {
+    max-width: 680px;
+    margin: 0 auto 50px auto;
+    text-align: center;
+}
+
+.featured h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 5vw, 2rem);
+    margin-bottom: 15px;
+    color: var(--acento);
+}
+
+.poem-text {
+    white-space: pre-line;
+    font-size: clamp(1rem, 3.8vw, 1.1rem);
+    line-height: 1.8;
+}
+
+/* GRID */
+.grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.poem-card {
+    background: rgba(255,255,255,0.7);
+    padding: 18px;
+    border-radius: 8px;
+    backdrop-filter: blur(4px);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.poem-card:active {
+    transform: scale(0.98);
+}
+
+@media (hover: hover) {
+    .poem-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+}
+
+.poem-card h3 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 8px;
+    font-size: 1.2rem;
+    color: var(--acento);
+}
+
+.poem-card p {
+    font-size: 0.95rem;
+    white-space: pre-line;
+}
+
+/* RESPONSIVE */
+@media (min-width: 600px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 900px) {
+    .grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* FADE */
+.fade-in {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: all 0.7s ease;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>RDavid Silva</h1>
+    <p>Poesía & Melancolía</p>
+</header>
+
+<section class="featured fade-in">
+    <h2 id="featured-title"></h2>
+    <div class="poem-text" id="featured-text"></div>
+</section>
+
+<section class="grid" id="poems-grid"></section>
+
+<script>
+const poemas = [
+{ titulo: "Solo son textos...", contenido: 'Geometría del insomnio escrita a solas, cuando la noche se vuelve demasiado estrecha para el pensamiento.' }, 
+  { titulo: "El Incendio en Cada Sombra", contenido: 'Tu esencia es un río lento que me atraviesa con su música secreta. En él naufrago, porque cada sílaba tuya es un faro que ilumina mi sombra. Te amo con la torpeza de quien sangra, con la voz quebrada de un violín roto, con el hambre ancestral de la tierra cuando espera la lluvia. Eres la memoria intacta de la flor, el silencio profundo de la noche, el suspiro que no cabe en mi pecho. Cuando no estás, la ausencia pesa como un puñado de piedras, y el aire duele porque no sabe pronunciarte. Si me faltaras, sería como arrancar el mar del horizonte, como despojar al sol de su fuego. Y sin embargo, en cada herida, en cada instante de melancolía, tu recuerdo regresa y me salva. Vuelvo a arder en el incendio de tu presencia, te amo más allá de lo posible, como se ama lo perdido y lo inalcanzable, como se ama, simplemente, lo eterno. R. David' }, { titulo: "No te amé", contenido:' Que no te amé… dilo sin miedo, sin maquillarlo, sin intentar hacerlo menos cruel. Dilo como lo sientes: que no fui suficiente, que no alcancé, que no supe amarte. No te amé… claro que no. ¿Cómo iba a amarte “bien” si ya estaba podrido por dentro mientras te decía que todo estaba bien? No te amé cuando empecé a depender de sedantes para no volverme loco, para que no vieras cómo me desarmaba en pedazos frente a ti. No te amé cuando la morfina dejó de ser un alivio y se volvió una necesidad… una cuerda floja entre sentir demasiado o no sentir nada. No te amé cuando mi cuerpo ya no aguantaba, cuando me dolía respirar, cuando cada abrazo tuyo lo sostenía como si fuera el último… porque en el fondo sabía que lo era. No te amé cuando me drogaba lo suficiente para parecer estable, para hablarte normal, para no arrastrarme frente a ti como realmente estaba: roto, débil, consumido. No te amé esas noches donde ni la morfina me alcanzaba, donde el dolor me hacía doblarme solo, en silencio… mordiéndome para no gritar tu nombre. Y aun así… aun así te pensaba. No te amé cuando decidí callarlo todo. Cuando elegí morirme en partes antes que verte mirarme con lástima. Cuando preferí que te fueras creyendo que yo estaba “bien” … a que te quedaras viendo cómo me apagaba. No te amé… porque lo mío no era bonito. No era sano. No era algo que alguien en su sano juicio quiera cargar. Pero yo… yo te amé dopado, te amé destruido, te amé mientras me caía a pedazos y fingía que todavía podía sostenerte. Te amé cuando ya no tenía nada que ofrecer. Ni tiempo, ni cuerpo, ni futuro. Te amé cuando ya ni siquiera quería seguir viviendo… y aun así me quedaba. Por ti. Así que sí… tienes razón. No te amé. Porque si esto no es amor… entonces lo que hice fue arrastrarme un poco más en este mundo, inyectarme calma para no colapsar, tragarme el dolor hasta romperme por dentro… solo para poder verte… un rato más. R. David. '}, 
+  { titulo: "Crónicas de un amor", contenido: 'He renunciado a ti. No a tu recuerdo, sino a la intensidad de mi propia pasión, porque has crecido demasiado para un amor tan... mío. No mereces que te ame tanto. No mereces este simple robo de mi insomnio, esta ofrenda tan carente de complejidad. Tú mereces el reinado, mereces el cielo con todas sus estrellas intactas. Mereces la libertad sin límites de los bosques, el agua cristalina que corre de los manantiales; la perfección inalcanzable de la naturaleza. No mereces este amor simple. R. David' }, { titulo: "Ella", contenido: 'Ella es, de verdad, muy bella. Pero lo que me desarma no es su rostro, sino su corazón: un territorio secreto donde el misterio se mezcla con viejos dolores y una ternura suspendida que solo muestra cuando baja la guardia. La conocí un día cualquiera, un día que parecía no significar nada… hasta que la miré. Sin avisar, ese instante se volvió el momento en que mi corazón decidió volver a latir con fuerza. Era solo una charla, la primera vez que compartíamos un espacio, pero desde entonces ella se convirtió en mi amor más inesperado y bello. Sé que mi forma de amar es distinta, quizá difícil de entender. Ella, pequeña y valiente a pesar de sus miedos; yo, un hombre torpe que intenta amarla dentro de su propio caos. Hemos hablado hasta que la voz se nos quiebra al despedirnos. Hemos reído, discutido, nos hemos perdido y encontrado otra vez. Y esa química imperfecta —esa mezcla de torbellino y calma— es precisamente lo que la hace perfecta para mí. Ella vive en ráfagas, atropellada por su propio ímpetu; yo solo soy un enamorado que aún cree que puede ser poeta, más pasivo, más silencioso. A veces temo que mis cartas le parezcan poca cosa, pero me basta saber que me guarda un cariño auténtico. Me comparte sus batallas y yo me rindo al simple acto de escucharla. Me amenaza con sartenazos —no sé si en broma o con verdadera puntería—, pero incluso eso me parece adorable. Ella se ha vuelto mi tesoro más preciado, ese que uno protege incluso de sus propios miedos. Cuando estoy con ella, el mundo se vuelve hermoso. El sudor de sus manos mezclándose con las mías, nuestros gérmenes encontrando quizá su propio romance microscópico. Ella vive deprisa, a veces demasiado, y si no atiende mis llamadas sé que no es desdén: es su lucha diaria con la vida. Cuando vuelve, me lo cuenta todo… y yo podría vivir escuchándola.' }, { titulo: "El ruido de las alucinaciones", contenido: 'Prometí no volver a escribir, pero después del quinto café otra vez pensé en ti. No debería hacerlo más; sé que tú no estás, sé que solo eres parte de mis alucinaciones. Pero te vi ahí, te vi en mi taza, esa taza que no ha perdido el aroma de café. Primero vi tus ojos, esos ojos que no puedo olvidar: tan claros, tan negros, tan únicos. Pienso si tú, de vez en cuando, pensarás en mí; si tal vez también soy parte de tus alucinaciones, o simplemente mi esencia no refleja ninguna importancia en tu vida. Miro el reloj: marca las dos de la mañana. Pienso en salir a buscarte, pero ¿a dónde?, si no sé dónde hallarte, si ni siquiera sé si existes. No sé qué estoy haciendo; tal vez solo necesito dormir. R. David '}, { titulo: "La sobredósis del afecto", contenido: 'Camino entre la gente, mis ojos fatigados no recuerdan cuándo fue la última vez que el sueño los venció. El pelo me cae largo sobre la chamarra y mis pupilas, amarillentas, son el retrato del descuido. Tomo el primer autobús, me coloco los audífonos, y dejo que mis pensamientos, una vez más, se dirijan a ti. Podría repasar las funciones de probabilidad para el examen, o planear la miserable comida de la semana, pero no, solo existes tú. Me bajo en una esquina cualquiera. Enciendo un cigarro y sigo hasta mi destino. Me siento. Me relajo. El humo azul se retuerce y, por un segundo, dibuja tu rostro tan perfecto como tú eres. Mis lágrimas caen, pesadas, al suelo. Y sé, sin duda, que hoy te extraño más que ayer '}, { titulo: "Espera", contenido: 'No entiendo en qué rincón debo quedarme. Se supone que ya te habías ido… entonces, ¿por qué sigo esperando entre ruinas que ya no nombran tu nombre? Cada amanecer me escupe cenizas, y son menos cada día, como si el olvido se llevara también los restos de lo que fuimos. El viento —cruel y fiel— se ha llevado lo último que me dejaste: tu sombra temblando en la pared. Aún escucho llorar al cielo. El techo gime como si tus pasos volvieran, como si la ausencia tuviera pies. Salgo, pero solo la soledad me espera, silenciosa, fiel compañera de estos delirios que me desgarran. R. David' }, { titulo: "Amante", contenido: 'Eres mi amante. Esa mujer que me dice lo que quiero escuchar, la que me regala su compañía sin pedir nada a cambio, la que finge amarme… y yo, yo finjo creerle. Eres la mujer de la que no puedo —no debo— enamorarme. Mi amante en las noches, en los inviernos fríos donde el silencio es más fuerte que el deseo. Eres simplemente eso: mi amante. Nos despedimos con besos, pero nunca con un te quiero. Nos envolvemos en sábanas, pero no en nuestros corazones. Eres mi amante, mi mujer de sombras y promesas mudas. La que está… pero nunca se queda. R. David' }, { titulo: "La muerte", contenido: 'Ella me levantó con suavidad, me besó la frente como si su amor pudiera redimir el mundo. Me tomó de la mano y con una voz hecha de susurros me dijo cuánto me anhelaba. Era hermosa. Su mirada… un hechizo que envolvía el alma, un refugio que dolía de tan perfecto. No me cuestionó. Solo me abrazó, como si supiera que el tiempo era prestado. Ella realmente me quería. Pero lo nuestro no era posible. Porque ella… ella era una diosa, una belleza imposible de pertenecer. Ella era la muerte. R. David'}, { titulo: "La constelación de tu mirada. ", contenido: 'Aunque agotara el diccionario, y la noche entera, no encontraría la palabra justa para nombrarte. Eres Aldebarán, mujer, en la noche más oscura. El fulgor, rojizo y antiguo, de tu mirada no solo ilumina, sino que convierte mi agonía en fragmentos precisos de esperanza. Tus ojos son el espectro de la noche, vastos y profundos, y en ellos se esconde el misterio que da sentido a lo desconocido. No solo reflejan mi alma, sino que en su brillo encuentro, al fin, la calma. R. David '}, { titulo: "Cartas ", contenido: 'Ayer abrí tus cartas. No me había atrevido antes. Leí cada línea, cada palabra… pero hubo un momento en que ya no supe entender lo que querías decirme. Busqué en diccionarios, en libros viejos llenos de polvo y promesas olvidadas. Incluso llamé a aquel profesor de literatura, el que siempre parecía tener las respuestas. Pero ni él supo explicarme. No sabía que entenderte también era un arte, uno que jamás aprendí. R. David '}, { titulo: "Un nuevo conmienzo ", contenido: 'Un nuevo comienzo, una nueva vida… He repetido esas palabras tantas veces que terminaron por perder sentido. Juzgué mucho, desde la cómoda ignorancia de quien opina sin haber abierto un libro del todo, sin haber abierto tampoco el corazón. Hoy, sentado junto a la ventana, vi un rayo de luz romper la sombra de la habitación. No era distinto a otros amaneceres, pero algo en mí sí lo era. Comprendí, que no son las cosas las que nos perturban, sino la manera en que las miramos, y yo había estado mirando la vida con ojos cansados, no con ojos agradecidos. La vida es de una perfección silenciosa, la hormiga que carga un grano de arroz no protesta por el peso; el pájaro que vuela en busca de alimento no reniega del viento. Ambos cumplen su ciclo con una fidelidad humilde, la naturaleza no se apresura, y sin embargo todo se realiza, el pájaro canta, la hormiga trabaja, ninguno se queja. ¿Y yo? ¿Por qué quejarme desde mi comodidad? Cuando hay manos que siembran la tierra con la esperanza intacta de que la cosecha será mejor este año, hombres que confían en la lluvia como quien confía en un milagro. Mujeres que, entre lágrimas y desvelo, amamantan vida nueva con una fuerza que no cabe en las palabras. Niños que juegan creyendo que el mundo es bueno porque aún no han aprendido a desconfiar. Abuelos que, sentados en el patio del jacal, miran el tiempo pasar con esa serenidad que solo concede la experiencia. Todo sucede al mismo tiempo: unos lloran, otros ríen; unos trabajan, otros descansan. La existencia no se detiene para preguntarnos si estamos listos, simplemente es, y en su ser hay una enseñanza profunda. No siempre podemos elegir lo que nos ocurre, pero sí la actitud con la que lo enfrentamos. Quizá ahí reside el verdadero comienzo: no en cambiar de escenario, sino en cambiar de mirada. He sido generoso con la queja y mezquino con la gratitud. He exigido al mundo más de lo que le he agradecido. Y, sin embargo, cada amanecer insiste en ofrecerse como una página en blanco. Entonces, ¿qué he de hacer? Valorar cada amanecer como si fuera el primero, reír más, amar más, amar a mis semejantes sin medida, amar la tierra que piso, el aire que respiro, los pequeños milagros cotidianos que antes ignoraba, amar incluso mis límites, porque me recuerdan que soy humano. R. David '}
+];
+
+// FEATURED
+const featured = poemas[0];
+document.getElementById("featured-title").textContent = featured.titulo;
+document.getElementById("featured-text").textContent = featured.contenido;
+
+// GRID
+const grid = document.getElementById("poems-grid");
+
+poemas.slice(1).forEach(poema => {
+const card = document.createElement("div");
+card.className = "poem-card fade-in";
+
+card.innerHTML = `
+<h3>${poema.titulo}</h3>
+<p>${poema.contenido}</p>
+`;
+
+grid.appendChild(card);
+});
+
+// FADE
+const observer = new IntersectionObserver(entries => {
+entries.forEach(entry => {
+if (entry.isIntersecting) {
+entry.target.classList.add("visible");
+observer.unobserve(entry.target);
+}
+});
+},{threshold:0.15});
+
+document.querySelectorAll(".fade-in").forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>
+    
+  </body>
+  
+</html>
